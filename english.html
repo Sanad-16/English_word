@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4: Earth's Underground Water - タイピング暗記クイズ</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --success: #10b981;
+    --error: #ef4444;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Hiragino Kaku Gothic ProN", "Meiryo";
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 800px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    padding: 32px;
+    border: 1px solid var(--border);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 16px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+  }
+
+  .mode-group, .option-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  select, button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  select {
+    background: white;
+    color: var(--text);
+  }
+
+  button {
+    background: white;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  button:hover {
+    background: #e2e8f0;
+  }
+
+  button.primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  button.primary:hover {
+    background: var(--primary-hover);
+  }
+
+  /* Progress */
+  .progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .status-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  /* Quiz Card */
+  .quiz-box {
+    margin-bottom: 24px;
+  }
+
+  .part-badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .japanese-prompt {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 16px;
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+  }
+
+  .hint-area {
+    margin-bottom: 16px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.05rem;
+    background: #f1f5f9;
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: #334155;
+    letter-spacing: 0.5px;
+    word-break: break-word;
+  }
+
+  .input-area {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    resize: vertical;
+    transition: border-color 0.2s;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  textarea.correct {
+    border-color: var(--success);
+    background-color: #ecfdf5;
+  }
+
+  textarea.incorrect {
+    border-color: var(--error);
+    background-color: #fef2f2;
+  }
+
+  /* Live Character Diff & Answer Box */
+  .diff-display {
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    display: none;
+  }
+
+  .diff-section {
+    margin-bottom: 12px;
+  }
+
+  .diff-section:last-child {
+    margin-bottom: 0;
+    padding-top: 12px;
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .diff-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .char-correct {
+    color: var(--success);
+    font-weight: 600;
+  }
+
+  .char-wrong {
+    color: white;
+    background-color: var(--error);
+    border-radius: 3px;
+    padding: 0 3px;
+  }
+
+  .char-missing {
+    color: var(--error);
+    background-color: #fee2e2;
+    border-radius: 3px;
+    padding: 0 3px;
+    text-decoration: line-through;
+  }
+
+  .correct-sentence-text {
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .feedback-msg {
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    min-height: 24px;
+  }
+
+  .feedback-msg.success { color: var(--success); }
+  .feedback-msg.error { color: var(--error); }
+
+  /* Result Screen */
+  .result-screen {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .result-screen h2 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+
+  .score-circle {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--success);
+    margin: 20px 0;
+  }
+
+  .shortcut-tip {
+    margin-top: 24px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  kbd {
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Unit 4: Earth's Underground Water</h1>
+    <p>要約文 タイピング暗記クイズ（全8文）</p>
+  </header>
+
+  <div class="controls">
+    <div class="mode-group">
+      <label for="modeSelect"><strong>出題モード:</strong></label>
+      <select id="modeSelect">
+        <option value="all">すべて (1〜8)</option>
+        <option value="part1">Part 1 のみ (1〜4)</option>
+        <option value="part2">Part 2 のみ (5〜8)</option>
+        <option value="shuffle">シャッフル出題</option>
+      </select>
+    </div>
+
+    <div class="option-group">
+      <label for="hintLevel"><strong>ヒント:</strong></label>
+      <select id="hintLevel">
+        <option value="none">なし（完全暗記）</option>
+        <option value="firstLetter" selected>頭文字のみ表示</option>
+        <option value="vowelsHidden">母音を隠す</option>
+        <option value="full">全文表示（タイピング練習）</option>
+      </select>
+    </div>
+
+    <button id="restartBtn">最初からやり直す</button>
+  </div>
+
+  <div id="quizArea">
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="status-row">
+      <span id="questionCounter">問題 1 / 8</span>
+      <span id="scoreCounter">正解数: 0</span>
+    </div>
+
+    <div class="quiz-box">
+      <span class="part-badge" id="partBadge">Part 1 - #1</span>
+      <div class="japanese-prompt" id="japaneseText"></div>
+      <div class="hint-area" id="hintText"></div>
+
+      <div class="input-area">
+        <textarea id="userInput" placeholder="ここに英文を入力してください..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      </div>
+
+      <div class="action-buttons">
+        <button class="primary" id="checkBtn">答え合わせ (Enter)</button>
+        <button id="showAnswerBtn">答えを見る</button>
+        <button id="speakBtn">🔊 音声読み上げ</button>
+        <button id="nextBtn" style="display:none; background:#10b981; color:white; border-color:#10b981;">次の問題へ →</button>
+      </div>
+
+      <div class="feedback-msg" id="feedbackMsg"></div>
+      <div class="diff-display" id="diffDisplay"></div>
+    </div>
+  </div>
+
+  <div class="result-screen" id="resultScreen">
+    <h2>お疲れさまでした！</h2>
+    <p>すべての問題の学習が完了しました。</p>
+    <div class="score-circle" id="finalScore">8 / 8 正解</div>
+    <button class="primary" id="retryBtn">もう一度挑戦する</button>
+  </div>
+
+  <div class="shortcut-tip">
+    💡 ヒント: <kbd>Enter</kbd> で答え合わせ（正解時は次の問題へ進みます / 改行したい場合は <kbd>Shift</kbd> + <kbd>Enter</kbd>）
+  </div>
+</div>
+
+<script>
+  const questionsData = [
+    {
+      id: 1,
+      part: "Part 1",
+      en: "Almost all of the world's liquid freshwater is groundwater under the surface.",
+      ja: "世界の液体の淡水のほとんどは地下にある地下水です。"
+    },
+    {
+      id: 2,
+      part: "Part 1",
+      en: "Only 2.5% of Earth's water is freshwater, and most of it is in glaciers or groundwater.",
+      ja: "地球上の水のわずか2.5%が淡水で、そのほとんどは氷河や地下水にあります。"
+    },
+    {
+      id: 3,
+      part: "Part 1",
+      en: "Groundwater exists everywhere, held in underground formations called aquifers within tiny spaces in rocks and soil.",
+      ja: "地下水はどこにでもあり、帯水層と呼ばれる岩や土の小さな隙間に蓄えられています。"
+    },
+    {
+      id: 4,
+      part: "Part 1",
+      en: "Rain and snowmelt seep underground, creating groundwater that can stay for thousands of years.",
+      ja: "雨や雪解け水が地下に染み込み、何千年も存在する地下水を作ります。"
+    },
+    {
+      id: 5,
+      part: "Part 2",
+      en: "Groundwater is vital for watering crops and providing drinking water to 2 billion people all over the world, and its demand may increase due to climate change impacts.",
+      ja: "地下水は、農作物への水遣りや、世界中の20億の人々に飲料水を提供する上で不可欠であり、その需要は気候変動の影響により増加する可能性があります。"
+    },
+    {
+      id: 6,
+      part: "Part 2",
+      en: "Satellite data indicates that many major aquifers in the world are shrinking, especially near populated, agricultural, or dry areas, threatening freshwater ecosystems.",
+      ja: "衛星から得られたデータは、世界中の多くの主要な帯水層が縮小しており、特に人口密集地、農業地域、乾燥地域周辺で、淡水生態系を脅かしていることを示しています。"
+    },
+    {
+      id: 7,
+      part: "Part 2",
+      en: "Human activity pollutes groundwater with chemicals, waste, and arsenic from farming or fracking.",
+      ja: "人間の活動により、化学物質や廃棄物、農業やフラッキングによるヒ素が地下水を汚染しています。"
+    },
+    {
+      id: 8,
+      part: "Part 2",
+      en: "Reducing pollution and improving purification methods can help protect groundwater.",
+      ja: "汚染を減らし浄化方法を改善することで、地下水を守ることができます。"
+    }
+  ];
+
+  let currentQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+  let isAnsweredCorrectly = false;
+  let firstAttempt = true;
+
+  // DOM Elements
+  const modeSelect = document.getElementById('modeSelect');
+  const hintLevel = document.getElementById('hintLevel');
+  const restartBtn = document.getElementById('restartBtn');
+  const retryBtn = document.getElementById('retryBtn');
+  const quizArea = document.getElementById('quizArea');
+  const resultScreen = document.getElementById('resultScreen');
+  const progressBar = document.getElementById('progressBar');
+  const questionCounter = document.getElementById('questionCounter');
+  const scoreCounter = document.getElementById('scoreCounter');
+  const partBadge = document.getElementById('partBadge');
+  const japaneseText = document.getElementById('japaneseText');
+  const hintText = document.getElementById('hintText');
+  const userInput = document.getElementById('userInput');
+  const checkBtn = document.getElementById('checkBtn');
+  const showAnswerBtn = document.getElementById('showAnswerBtn');
+  const speakBtn = document.getElementById('speakBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const feedbackMsg = document.getElementById('feedbackMsg');
+  const diffDisplay = document.getElementById('diffDisplay');
+  const finalScore = document.getElementById('finalScore');
+
+  function initQuiz() {
+    const mode = modeSelect.value;
+    if (mode === 'all') {
+      currentQuestions = [...questionsData];
+    } else if (mode === 'part1') {
+      currentQuestions = questionsData.filter(q => q.part === 'Part 1');
+    } else if (mode === 'part2') {
+      currentQuestions = questionsData.filter(q => q.part === 'Part 2');
+    } else if (mode === 'shuffle') {
+      currentQuestions = [...questionsData].sort(() => Math.random() - 0.5);
+    }
+
+    currentIndex = 0;
+    score = 0;
+    quizArea.style.display = 'block';
+    resultScreen.style.display = 'none';
+    loadQuestion();
+  }
+
+  function generateHint(sentence, level) {
+    if (level === 'none') return '';
+    if (level === 'full') return sentence;
+
+    if (level === 'firstLetter') {
+      return sentence.split(' ').map(word => {
+        return word.replace(/[a-zA-Z0-9%]+/g, match => {
+          if (match.length <= 1) return match;
+          return match[0] + '_'.repeat(match.length - 1);
+        });
+      }).join(' ');
+    }
+
+    if (level === 'vowelsHidden') {
+      return sentence.replace(/[aeiouAEIOU]/g, '_');
+    }
+    return '';
+  }
+
+  function updateHint() {
+    const q = currentQuestions[currentIndex];
+    const level = hintLevel.value;
+    const hint = generateHint(q.en, level);
+    if (hint) {
+      hintText.style.display = 'block';
+      hintText.textContent = hint;
+    } else {
+      hintText.style.display = 'none';
+    }
+  }
+
+  function loadQuestion() {
+    const q = currentQuestions[currentIndex];
+    isAnsweredCorrectly = false;
+    firstAttempt = true;
+
+    partBadge.textContent = `${q.part} - 文 #${q.id}`;
+    japaneseText.textContent = q.ja;
+    updateHint();
+
+    userInput.value = '';
+    userInput.className = '';
+    userInput.disabled = false;
+    userInput.focus();
+
+    feedbackMsg.textContent = '';
+    feedbackMsg.className = 'feedback-msg';
+    diffDisplay.style.display = 'none';
+    diffDisplay.innerHTML = '';
+    nextBtn.style.display = 'none';
+    checkBtn.style.display = 'inline-block';
+
+    updateStatus();
+  }
+
+  function updateStatus() {
+    const total = currentQuestions.length;
+    questionCounter.textContent = `問題 ${currentIndex + 1} / ${total}`;
+    scoreCounter.textContent = `一発正解数: ${score}`;
+    const progress = (currentIndex / total) * 100;
+    progressBar.style.width = `${progress}%`;
+  }
+
+  function normalizeText(str) {
+    return str.trim().replace(/\s+/g, ' ').replace(/[’‘]/g, "'");
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function renderDiffAndCorrection(target, input) {
+    const targetWords = target.split(' ');
+    const inputWords = input.split(' ');
+    let diffHtml = '';
+
+    const maxLen = Math.max(targetWords.length, inputWords.length);
+    for (let i = 0; i < maxLen; i++) {
+      const tWord = targetWords[i] || '';
+      const iWord = inputWords[i] || '';
+
+      if (tWord === iWord) {
+        diffHtml += `<span class="char-correct">${escapeHtml(tWord)}</span> `;
+      } else if (!iWord) {
+        diffHtml += `<span class="char-missing" title="抜けています: ${escapeHtml(tWord)}">[不足: ${escapeHtml(tWord)}]</span> `;
+      } else {
+        diffHtml += `<span class="char-wrong" title="正しくは: ${escapeHtml(tWord)}">${escapeHtml(iWord)}</span> `;
+      }
+    }
+
+    diffDisplay.innerHTML = `
+      <div class="diff-section">
+        <span class="diff-label">🔍 あなたの入力のチェック（赤字が間違い・抜けている箇所）:</span>
+        <div>${diffHtml}</div>
+      </div>
+      <div class="diff-section">
+        <span class="diff-label">✅ 正しい英文（修正例）:</span>
+        <div class="correct-sentence-text">${escapeHtml(target)}</div>
+      </div>
+    `;
+    diffDisplay.style.display = 'block';
+  }
+
+  function checkAnswer() {
+    const q = currentQuestions[currentIndex];
+    const target = normalizeText(q.en);
+    const input = normalizeText(userInput.value);
+
+    if (!input) {
+      feedbackMsg.textContent = '英文を入力してください。';
+      feedbackMsg.className = 'feedback-msg error';
+      return;
+    }
+
+    if (target === input) {
+      isAnsweredCorrectly = true;
+      if (firstAttempt) {
+        score++;
+      }
+      userInput.className = 'correct';
+      feedbackMsg.textContent = '🎉 正解です！完璧です！';
+      feedbackMsg.className = 'feedback-msg success';
+      diffDisplay.style.display = 'none';
+      checkBtn.style.display = 'none';
+      nextBtn.style.display = 'inline-block';
+      updateStatus();
+      speakText(q.en);
+    } else {
+      firstAttempt = false;
+      userInput.className = 'incorrect';
+      feedbackMsg.textContent = '❌ 惜しい！下の修正例を確認して打ち直すか、そのまま次の問題へ進めます。';
+      feedbackMsg.className = 'feedback-msg error';
+      renderDiffAndCorrection(target, input);
+      // 間違えた場合でも「次の問題へ」ボタンを押せるように表示する
+      nextBtn.style.display = 'inline-block';
+    }
+  }
+
+  function showAnswer() {
+    const q = currentQuestions[currentIndex];
+    firstAttempt = false;
+    userInput.value = q.en;
+    userInput.className = '';
+    feedbackMsg.textContent = '💡 正解を入力欄に入れました。そのまま「次の問題へ」進むか、打ち直して練習できます。';
+    feedbackMsg.className = 'feedback-msg';
+    diffDisplay.style.display = 'none';
+    nextBtn.style.display = 'inline-block';
+    userInput.focus();
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < currentQuestions.length) {
+      loadQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    progressBar.style.width = '100%';
+    quizArea.style.display = 'none';
+    resultScreen.style.display = 'block';
+    finalScore.textContent = `${score} / ${currentQuestions.length} 一発正解`;
+  }
+
+  function speakText(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  // Event Listeners
+  checkBtn.addEventListener('click', checkAnswer);
+  showAnswerBtn.addEventListener('click', showAnswer);
+  nextBtn.addEventListener('click', nextQuestion);
+  speakBtn.addEventListener('click', () => {
+    speakText(currentQuestions[currentIndex].en);
+  });
+
+  restartBtn.addEventListener('click', initQuiz);
+  retryBtn.addEventListener('click', initQuiz);
+  modeSelect.addEventListener('change', initQuiz);
+  hintLevel.addEventListener('change', updateHint);
+
+  userInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (isAnsweredCorrectly) {
+        nextQuestion();
+      } else {
+        checkAnswer();
+      }
+    }
+  });
+
+  // Start
+  initQuiz();
+</script>
+
+</body>
+</html>
